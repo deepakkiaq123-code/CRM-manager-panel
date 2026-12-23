@@ -1,0 +1,1 @@
+{"uuid":"667d3689-048d-466c-9492-74793c6fc814","children":["48ace7b4-feba-4f11-8a68-ae6557aa251d"],"befores":[],"afters":[{"name":"hooks.Hooks.tearDown(io.cucumber.java.Scenario)","status":"passed","statusDetails":{"known":false,"muted":false,"flaky":false},"stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1798007914185,"stop":1798007914185}]}
