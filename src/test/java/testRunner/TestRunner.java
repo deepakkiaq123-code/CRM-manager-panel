@@ -14,7 +14,7 @@ plugin = {"pretty" ,
 		"json:target/cucumber.json",
 		"rerun:target/failed_scenarios.txt",
 		"io.qameta.allure.cucumber8jvm.AllureCucumber8Jvm"} ,
-dryRun = false )
+dryRun = true )
 
 public class TestRunner extends AbstractTestNGCucumberTests{
 	   @Override

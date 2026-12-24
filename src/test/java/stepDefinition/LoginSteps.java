@@ -17,8 +17,8 @@ public class LoginSteps {
 	@Given("User launches the application")
 	public void user_launches_the_application() {
 	
-		driver = driverFactory.initializeBrowser("chrome");
-		//lp = new Login_page(driver);   
+		driver.get("https://d4g2taq7uceg8.cloudfront.net/");
+		//driver = driverFactory.initializeBrowser("chrome"); 	
 	}
 	
 	@When("User enters username {string}")

@@ -2,6 +2,8 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+
+import junit.framework.Assert;
 import utilities.Elementutils;
 
 public class Dashboard_page {
@@ -15,15 +17,24 @@ public class Dashboard_page {
 	private By searchBox            = By.xpath("//input[@placeholder=\"Search records, quotes, leads...\"]");
 	
 	private By week_button          = By.xpath("//button[text()=\"W\"]");
+	private By week_graph           = By.xpath("//*[local-name()='tspan' and normalize-space(.)='Mon']");
 	private By month_button         = By.xpath("//button[text()=\"M\"]");
+	private By month_graph          = By.xpath("//*[local-name()='tspan' and normalize-space(.)='Jan']");
 	private By year_button          = By.xpath("//button[text()=\"Y\"]");
+	private By year_graph           = By.xpath("//*[local-name()='tspan' and normalize-space(.)='2022']");
 	
 	private By crmRecordSearchBox   = By.xpath("//input[@placeholder='Filter record type (Deals,Leads,Quotati...']");
-//	private By 
+
+	
+	//Buttons on Add New CRM Record Division
+	private By allRecordsBtn        = By.xpath("//button[text()='All Records']");
+	private By salesAndPipelineBtn  = By.xpath("//button[text()='Sales & Pipeline']");
+	private By accountAndCareBtn    = By.xpath("//button[text()='Accounts & Care']");
 	
 	
 	
 	//New Lead DivisionBox
+	private By newLeadDivision      = By.xpath("//h3[normalize-space()='New Lead']/ancestor::div[contains(@class,'group')]");
 	private By leadContactName      = By.xpath("//input[@name='leadName']");
 	private By contactNumber        = By.xpath("//input[@type='tel']");
 	private By company              = By.xpath("//input[@name='companyName']");
@@ -34,7 +45,7 @@ public class Dashboard_page {
 	private By requirmentSummaryBox = By.xpath("//textarea[@name='requirement']");
 	private By internalSalesNotes   = By.xpath("//textarea[@name='managerNotes']");
 	private By addLeadBtn           = By.xpath("//button[text()='Add Lead']");
-	private By leadCancelBtn            = By.xpath("//button[text()='Cancel']");
+	private By leadCancelBtn        = By.xpath("//button[text()='Cancel']");
 //  x (close icon) svg element -- locators ????
 	
 	
@@ -105,11 +116,6 @@ public class Dashboard_page {
 //  x (close icon) svg element -- locators ????
 	
 
-	//Buttons on Add New CRM Record Division
-	private By crmRecord_allRecordsBtn        = By.xpath("//button[text()='All Records']");
-	private By crmRecord_salesAndPipelineBtn  = By.xpath("//button[text()='Sales & Pipeline']");
-	private By crmRecord_AccountAndCareBtn    = By.xpath("//button[text()='Accounts & Care']");
-	
 	
 	
 	
@@ -136,17 +142,179 @@ public class Dashboard_page {
 		utils.click(week_button);
 	}
 	
+	public String weekGraph() {
+		return utils.getText(week_graph);
+	}
+	
 	public void clickMonthBtn() {
 		utils.click(month_button);
+	}
+	
+	public String monthGraph() {
+		return utils.getText(month_graph);
 	}
 	
 	public void clickYearBtn() {
 		utils.click(year_button);
 	}
 	
+	public String yearGraph() {
+		return utils.getText(year_graph);
+	}
+	
 	public void clickAddBtn() {
+		//problem -- need to locate add button 
+	}
+	
+	public boolean isCRMrecordPageDisplayed() {
+		return utils.isDisplayed(crmRecordSearchBox);
+	}
+	
+//---------------------------===================-------------------------
+	public boolean isButtonDisplayed(String category) {
+		
+		switch (category) {
+		case "All Records":
+			return utils.isDisplayed(allRecordsBtn);
+		case "Sales & Pipeline":
+			return utils.isDisplayed(salesAndPipelineBtn);
+		case "Accounts & Care":
+			return utils.isDisplayed(accountAndCareBtn);
+			
+			default:
+				throw new
+				IllegalArgumentException("Invalid category: "+category);
+		}
+	}
+	public void clickCategoryBtn(String category) {
+		switch (category) {
+		 case "All Records":
+			 utils.click(allRecordsBtn);
+			 break;
+		 case "Sales & Pipelines":
+			 utils.click(salesAndPipelineBtn);
+			 break;
+		 case "Accounts & Care":
+			 utils.click(accountAndCareBtn);
+			 break;
+			 
+		 default:
+			 throw new
+			 IllegalArgumentException("Invalid category : "+category);
+		}
+	}
+//------------------------===================-------------------------	
+	
+	public void clickNewDealContainer() {
+		utils.click(newLeadDivision);
+	}
+	
+	public boolean isLeadContactNameBoxDisplayed() {
+		return utils.isDisplayed(leadContactName);
+	}
+	
+	public boolean isContactNumberBoxDisplayed() {
+		return utils.isDisplayed(contactNumber);
+	}
+	
+	public boolean isCompanyTextboxDisplayed() {
+		return utils.isDisplayed(company);
+	}
+	
+	public boolean isEmailBoxDisplayed() {
+		return utils.isDisplayed(emailAddress);
+	}
+	
+	public boolean isEstimatedLeadValueBoxDisplayed(){
+		return utils.isDisplayed(leadValue);		
+	}
+	
+	public boolean isReqSummaryTextBoxDisplayed() {
+		return utils.isDisplayed(requirmentSummaryBox);
+	}
+	
+	public boolean isInternalSalesNotesDisplayed() {
+		return utils.isDisplayed(internalSalesNotes);
+	}
+	
+	public boolean isRepresentativeDD_displayed() {
+		return utils.isDisplayed(assignedRepDropdown);
+	}
+	
+	public boolean isLeadSourceDD_displayed() {
+		return utils.isDisplayed(leadSourceChannel_dd);
+	}
+	
+	public boolean isAddLeadBtnDisplayed() {
+		return utils.isDisplayed(addLeadBtn);
+	}
+	
+	public boolean isCancelBtDisplayed() {
+		return utils.isDisplayed(leadCancelBtn);
+	}
+	
+	public void enterLeadContactText(String name) {
+		utils.sendKeys(leadContactName,name);
+	}
+	
+	public void enterContactNumber(String number) {
+		utils.sendKeys(contactNumber, number);
+	}
+	
+	public void enterCompanyName(String companyName) {
+		utils.sendKeys(company, companyName);
+	}
+	
+	public void enterEmailAddress(String Email) {
+		utils.sendKeys(emailAddress, Email);
+	}
+	
+	public void enterEstimatedLeadValue(String lead_value) {
+		utils.sendKeys(leadValue, lead_value);
+	}
+	
+	public void enterReqSummaryText(String summary) {
+		utils.sendKeys(requirmentSummaryBox, summary);
+	}
+	
+	public void enterInternalSalesNotes(String salesNote) {
+		utils.sendKeys(internalSalesNotes, salesNote);
+	}
+	
+	public void clickAddLeadBtn() {
+		utils.clear(addLeadBtn);
+	}
+	
+	
+//-------------------------------------------
+	
+	public void selectAssignedRepDD() {
+		utils.click(assignedRepDropdown);
+	}
+	
+	public void selectLeadSourceChannelDD() {
+		utils.click(leadSourceChannel_dd);
+	}
+	
+	public void leadSourceDD_options() {
 		
 	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
