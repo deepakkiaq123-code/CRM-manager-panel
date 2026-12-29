@@ -2,7 +2,10 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 
+import antlr.collections.List;
 import junit.framework.Assert;
 import utilities.Elementutils;
 
@@ -24,7 +27,12 @@ public class Dashboard_page {
 	private By year_graph           = By.xpath("//*[local-name()='tspan' and normalize-space(.)='2022']");
 	
 	private By crmRecordSearchBox   = By.xpath("//input[@placeholder='Filter record type (Deals,Leads,Quotati...']");
-
+	private By addNewCRMHeading     = By.xpath("//h2[text()='Add New CRM Record']");
+	
+	//Dynamic Locator : for 6 Record cards 
+    private By matchingCRM(String crmName) {
+    	return By.xpath("//h3[normalize-space(.)='" + crmName +"']");
+    }
 	
 	//Buttons on Add New CRM Record Division
 	private By allRecordsBtn        = By.xpath("//button[text()='All Records']");
@@ -33,23 +41,25 @@ public class Dashboard_page {
 	
 	
 	
-	//New Lead DivisionBox
+    //New Lead DivisionBox
 	private By newLeadDivision      = By.xpath("//h3[normalize-space()='New Lead']/ancestor::div[contains(@class,'group')]");
+	private By addNewLeadFormpage   = By.xpath("//h2[text()='Add New Lead']");
 	private By leadContactName      = By.xpath("//input[@name='leadName']");
 	private By contactNumber        = By.xpath("//input[@type='tel']");
 	private By company              = By.xpath("//input[@name='companyName']");
 	private By emailAddress         = By.xpath("//input[@name='email']");
 	private By leadValue            = By.xpath("//input[@name='estimatedLeadValue']");
 	private By assignedRepDropdown  = By.xpath("//select[@name='assignTo']");
+	private By assignedRepDdOptions = By.xpath("//select[@name='assignTo']/option");//-------- 
 	private By leadSourceChannel_dd = By.xpath("//select[@name='leadSource']");
+	private By leadSourceOptions    = By.xpath("//select[@name='leadSource']/option");//------
 	private By requirmentSummaryBox = By.xpath("//textarea[@name='requirement']");
 	private By internalSalesNotes   = By.xpath("//textarea[@name='managerNotes']");
 	private By addLeadBtn           = By.xpath("//button[text()='Add Lead']");
 	private By leadCancelBtn        = By.xpath("//button[text()='Cancel']");
 //  x (close icon) svg element -- locators ????
 	
-	
-	
+		
 	
 	//New Deal DivisionBox
 	private By addNewDealText       = By.xpath("//h2[text()='Add New Deal']");
@@ -124,6 +134,8 @@ public class Dashboard_page {
 		this.driver=driver;
 		this.utils= new Elementutils(driver);
 	}
+	
+	//////////////Methods////////////////
 	
 	public boolean isDashboardpageDisplayed() {
 		return driver.getCurrentUrl().contains("dashboard");
@@ -292,15 +304,51 @@ public class Dashboard_page {
 		utils.click(assignedRepDropdown);
 	}
 	
+/*	public boolean isAssignedRepOptionsDisplayed() {
+		List<WebElement> opt = driver.findElements(assignedRepDdOptions);
+		for (WebElement option:opt) {
+			Assert.assertTrue(option.isDisplayed(), "Options are not displayed");
+		}
+		return
+	}
+	*/
 	public void selectLeadSourceChannelDD() {
 		utils.click(leadSourceChannel_dd);
 	}
 	
-	public void leadSourceDD_options() {
-		
+/*	public boolean isLeadSourceOptionsDisplayed() {
+		Select sel_sourceOptions = new Select(driver.findElement(leadSourceChannel_dd));
+		return sel_sourceOptions.getOptions().size()>1;
+	}
+*/
+//------------------------------------------------
+	
+	public boolean isFilterRecordBoxDisplayed() {
+		return utils.isDisplayed(crmRecordSearchBox);
 	}
 	
+	public void enterFilterRecordText(String text) {
+		utils.clear(crmRecordSearchBox);
+		utils.sendKeys(crmRecordSearchBox, text);
+	}
 	
+//	public boolean isMatchingCRMDisplayed(String crmName) {
+//		return utils.isDisplayed(m)
+//	}
+	
+//---------------=======================-------------------
+	
+	public boolean isAddNewCRMHeadingDisplayed() {
+		return utils.isDisplayed(addNewCRMHeading);
+	}
+	
+	public void clickNewLeadContainer() {
+		utils.click(newLeadDivision);
+	}
+	
+	public boolean isAddNewLeadFormDisplayed() {
+		return utils.isDisplayed(addNewLeadFormpage);
+	}
 	
 	
 	

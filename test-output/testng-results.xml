@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="6" passed="1" failed="5" skipped="0">
+<testng-results ignored="0" total="9" passed="0" failed="9" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-23T18:41:17 IST" name="Default suite" finished-at="2026-12-23T18:41:20 IST" duration-ms="2731">
+  <suite started-at="2026-12-24T14:16:35 IST" name="Default suite" finished-at="2026-12-24T14:16:38 IST" duration-ms="3176">
     <groups>
       <group name="cucumber">
         <method signature="AbstractTestNGCucumberTests.runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" name="runScenario" class="io.cucumber.testng.AbstractTestNGCucumberTests"/>
       </group> <!-- cucumber -->
     </groups>
-    <test started-at="2026-12-23T18:41:17 IST" name="Default test" finished-at="2026-12-23T18:41:20 IST" duration-ms="2731">
+    <test started-at="2026-12-24T14:16:35 IST" name="Default test" finished-at="2026-12-24T14:16:38 IST" duration-ms="3176">
       <class name="testRunner.TestRunner">
-        <test-method is-config="true" signature="setUpClass(org.testng.ITestContext)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-23T18:41:18 IST" name="setUpClass" finished-at="2026-12-23T18:41:19 IST" duration-ms="1515" status="PASS">
+        <test-method is-config="true" signature="setUpClass(org.testng.ITestContext)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:35 IST" name="setUpClass" finished-at="2026-12-24T14:16:36 IST" duration-ms="1705" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[org.testng.TestRunner@4726927c]]>
+                <![CDATA[org.testng.TestRunner@782bf610]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUpClass -->
-        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-23T18:41:19 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-23T18:41:20 IST" duration-ms="513" status="FAIL">
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:36 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:37 IST" duration-ms="616" status="FAIL">
           <params>
             <param index="0">
               <value>
-                <![CDATA["verify dashboard page is displayed"]]>
+                <![CDATA["verify Add New CRM Record popup"]]>
               </value>
             </param>
             <param index="1">
@@ -36,106 +36,48 @@
           </params>
           <exception class="io.cucumber.testng.UndefinedStepException">
             <message>
-              <![CDATA[The step 'CRM manager dashboard page should be displayed' is undefined.
-You can implement this step using the snippet(s) below:
+              <![CDATA[The step 'user clicks plus icon on dashboard' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
 
-@Then("CRM manager dashboard page should be displayed")
-public void crm_manager_dashboard_page_should_be_displayed() {
+@When("user clicks plus icon on dashboard")
+public void user_clicks_plus_icon_on_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Add New CRM Record popup should be displayed")
+public void add_new_crm_record_popup_should_be_displayed() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
 ]]>
             </message>
             <full-stacktrace>
-              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'CRM manager dashboard page should be displayed' is undefined.
-You can implement this step using the snippet(s) below:
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks plus icon on dashboard' and 1 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
 
-@Then("CRM manager dashboard page should be displayed")
-public void crm_manager_dashboard_page_should_be_displayed() {
+@When("user clicks plus icon on dashboard")
+public void user_clicks_plus_icon_on_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Add New CRM Record popup should be displayed")
+public void add_new_crm_record_popup_should_be_displayed() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
 
-at ✽.CRM manager dashboard page should be displayed(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:10)
+at ✽.user clicks plus icon on dashboard(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:43)
 ]]>
             </full-stacktrace>
           </exception> <!-- io.cucumber.testng.UndefinedStepException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- runScenario -->
-        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-23T18:41:20 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-23T18:41:20 IST" duration-ms="71" status="PASS">
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:37 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:37 IST" duration-ms="77" status="FAIL">
           <params>
             <param index="0">
               <value>
-                <![CDATA["verify search records functionality"]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA["CRM Manager Dashboard page validation"]]>
-              </value>
-            </param>
-          </params>
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- runScenario -->
-        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-23T18:41:20 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-23T18:41:20 IST" duration-ms="87" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA["verify week button functionality"]]>
-              </value>
-            </param>
-            <param index="1">
-              <value>
-                <![CDATA["CRM Manager Dashboard page validation"]]>
-              </value>
-            </param>
-          </params>
-          <exception class="io.cucumber.testng.UndefinedStepException">
-            <message>
-              <![CDATA[The step 'user clicks on week button' and 1 other step(s) are undefined.
-You can implement these steps using the snippet(s) below:
-
-@When("user clicks on week button")
-public void user_clicks_on_week_button() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-@Then("week button should be clickable")
-public void week_button_should_be_clickable() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-]]>
-            </message>
-            <full-stacktrace>
-              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks on week button' and 1 other step(s) are undefined.
-You can implement these steps using the snippet(s) below:
-
-@When("user clicks on week button")
-public void user_clicks_on_week_button() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-@Then("week button should be clickable")
-public void week_button_should_be_clickable() {
-    // Write code here that turns the phrase above into concrete actions
-    throw new io.cucumber.java.PendingException();
-}
-
-at ✽.user clicks on week button(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:19)
-]]>
-            </full-stacktrace>
-          </exception> <!-- io.cucumber.testng.UndefinedStepException -->
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- runScenario -->
-        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-23T18:41:20 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-23T18:41:20 IST" duration-ms="47" status="FAIL">
-          <params>
-            <param index="0">
-              <value>
-                <![CDATA["verify month button functionality"]]>
+                <![CDATA["verify filter record type textBox"]]>
               </value>
             </param>
             <param index="1">
@@ -146,48 +88,68 @@ at ✽.user clicks on week button(file:///C:/Users/Admin/eclipse-workspace/crm_m
           </params>
           <exception class="io.cucumber.testng.UndefinedStepException">
             <message>
-              <![CDATA[The step 'user clicks on month button' and 1 other step(s) are undefined.
+              <![CDATA[The step 'user clicks plus icon' and 3 other step(s) are undefined.
 You can implement these steps using the snippet(s) below:
 
-@When("user clicks on month button")
-public void user_clicks_on_month_button() {
+@When("user clicks plus icon")
+public void user_clicks_plus_icon() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
-@Then("month button should be clickable")
-public void month_button_should_be_clickable() {
+@Then("Filter Record Type Textbox should be displayed")
+public void filter_record_type_textbox_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in filter Record Type textbox")
+public void user_enters_in_filter_record_type_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("matching CRM should be displayed")
+public void matching_crm_should_be_displayed() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
 ]]>
             </message>
             <full-stacktrace>
-              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks on month button' and 1 other step(s) are undefined.
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks plus icon' and 3 other step(s) are undefined.
 You can implement these steps using the snippet(s) below:
 
-@When("user clicks on month button")
-public void user_clicks_on_month_button() {
+@When("user clicks plus icon")
+public void user_clicks_plus_icon() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
-@Then("month button should be clickable")
-public void month_button_should_be_clickable() {
+@Then("Filter Record Type Textbox should be displayed")
+public void filter_record_type_textbox_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in filter Record Type textbox")
+public void user_enters_in_filter_record_type_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("matching CRM should be displayed")
+public void matching_crm_should_be_displayed() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
 
-at ✽.user clicks on month button(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:24)
+at ✽.user clicks plus icon(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:49)
 ]]>
             </full-stacktrace>
           </exception> <!-- io.cucumber.testng.UndefinedStepException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- runScenario -->
-        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-23T18:41:20 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-23T18:41:20 IST" duration-ms="55" status="FAIL">
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:37 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:37 IST" duration-ms="106" status="FAIL">
           <params>
             <param index="0">
               <value>
-                <![CDATA["verify year button functionality"]]>
+                <![CDATA["verify CRM Record category buttons"]]>
               </value>
             </param>
             <param index="1">
@@ -198,48 +160,68 @@ at ✽.user clicks on month button(file:///C:/Users/Admin/eclipse-workspace/crm_
           </params>
           <exception class="io.cucumber.testng.UndefinedStepException">
             <message>
-              <![CDATA[The step 'user clicks on year button' and 1 other step(s) are undefined.
+              <![CDATA[The step 'user clicks plus icon button on dashboard' and 4 other step(s) are undefined.
 You can implement these steps using the snippet(s) below:
 
-@When("user clicks on year button")
-public void user_clicks_on_year_button() {
+@When("user clicks plus icon button on dashboard")
+public void user_clicks_plus_icon_button_on_dashboard() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
-@Then("year button should be clickable")
-public void year_button_should_be_clickable() {
+@Then("Add New CRM popup should be displayed")
+public void add_new_crm_popup_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{string} button should be displayed")
+public void button_should_be_displayed(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks {string} button")
+public void user_clicks_button(String string) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
 ]]>
             </message>
             <full-stacktrace>
-              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks on year button' and 1 other step(s) are undefined.
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks plus icon button on dashboard' and 4 other step(s) are undefined.
 You can implement these steps using the snippet(s) below:
 
-@When("user clicks on year button")
-public void user_clicks_on_year_button() {
+@When("user clicks plus icon button on dashboard")
+public void user_clicks_plus_icon_button_on_dashboard() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
-@Then("year button should be clickable")
-public void year_button_should_be_clickable() {
+@Then("Add New CRM popup should be displayed")
+public void add_new_crm_popup_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{string} button should be displayed")
+public void button_should_be_displayed(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks {string} button")
+public void user_clicks_button(String string) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
 
-at ✽.user clicks on year button(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:29)
+at ✽.user clicks plus icon button on dashboard(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:56)
 ]]>
             </full-stacktrace>
           </exception> <!-- io.cucumber.testng.UndefinedStepException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- runScenario -->
-        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-23T18:41:20 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-23T18:41:20 IST" duration-ms="53" status="FAIL">
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:37 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:37 IST" duration-ms="81" status="FAIL">
           <params>
             <param index="0">
               <value>
-                <![CDATA["verify Add button functionality"]]>
+                <![CDATA["verify CRM Record category buttons"]]>
               </value>
             </param>
             <param index="1">
@@ -250,44 +232,574 @@ at ✽.user clicks on year button(file:///C:/Users/Admin/eclipse-workspace/crm_m
           </params>
           <exception class="io.cucumber.testng.UndefinedStepException">
             <message>
-              <![CDATA[The step 'user clicks on add icon' and 1 other step(s) are undefined.
+              <![CDATA[The step 'user clicks plus icon button on dashboard' and 4 other step(s) are undefined.
 You can implement these steps using the snippet(s) below:
 
-@When("user clicks on add icon")
-public void user_clicks_on_add_icon() {
+@When("user clicks plus icon button on dashboard")
+public void user_clicks_plus_icon_button_on_dashboard() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
-@Then("Add New CRM Record page should be displayed")
-public void add_new_crm_record_page_should_be_displayed() {
+@Then("Add New CRM popup should be displayed")
+public void add_new_crm_popup_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{string} button should be displayed")
+public void button_should_be_displayed(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks {string} button")
+public void user_clicks_button(String string) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
 ]]>
             </message>
             <full-stacktrace>
-              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks on add icon' and 1 other step(s) are undefined.
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks plus icon button on dashboard' and 4 other step(s) are undefined.
 You can implement these steps using the snippet(s) below:
 
-@When("user clicks on add icon")
-public void user_clicks_on_add_icon() {
+@When("user clicks plus icon button on dashboard")
+public void user_clicks_plus_icon_button_on_dashboard() {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
-@Then("Add New CRM Record page should be displayed")
-public void add_new_crm_record_page_should_be_displayed() {
+@Then("Add New CRM popup should be displayed")
+public void add_new_crm_popup_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{string} button should be displayed")
+public void button_should_be_displayed(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks {string} button")
+public void user_clicks_button(String string) {
     // Write code here that turns the phrase above into concrete actions
     throw new io.cucumber.java.PendingException();
 }
 
-at ✽.user clicks on add icon(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:34)
+at ✽.user clicks plus icon button on dashboard(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:56)
 ]]>
             </full-stacktrace>
           </exception> <!-- io.cucumber.testng.UndefinedStepException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- runScenario -->
-        <test-method is-config="true" signature="tearDownClass()[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-23T18:41:20 IST" name="tearDownClass" finished-at="2026-12-23T18:41:20 IST" duration-ms="242" status="PASS">
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:37 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:37 IST" duration-ms="57" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["verify CRM Record category buttons"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["CRM Manager Dashboard page validation"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="io.cucumber.testng.UndefinedStepException">
+            <message>
+              <![CDATA[The step 'user clicks plus icon button on dashboard' and 4 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks plus icon button on dashboard")
+public void user_clicks_plus_icon_button_on_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Add New CRM popup should be displayed")
+public void add_new_crm_popup_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{string} button should be displayed")
+public void button_should_be_displayed(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks {string} button")
+public void user_clicks_button(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks plus icon button on dashboard' and 4 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks plus icon button on dashboard")
+public void user_clicks_plus_icon_button_on_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Add New CRM popup should be displayed")
+public void add_new_crm_popup_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("{string} button should be displayed")
+public void button_should_be_displayed(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks {string} button")
+public void user_clicks_button(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+at ✽.user clicks plus icon button on dashboard(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:56)
+]]>
+            </full-stacktrace>
+          </exception> <!-- io.cucumber.testng.UndefinedStepException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:37 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:37 IST" duration-ms="45" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["verify New Lead Card"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["CRM Manager Dashboard page validation"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="io.cucumber.testng.UndefinedStepException">
+            <message>
+              <![CDATA[The step 'user clicks the plus icon' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks the plus icon")
+public void user_clicks_the_plus_icon() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("New Lead Card should be displayed")
+public void new_lead_card_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks Create Form under New Lead Card")
+public void user_clicks_create_form_under_new_lead_card() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Add New Lead form should be displayed")
+public void add_new_lead_form_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks the plus icon' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks the plus icon")
+public void user_clicks_the_plus_icon() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("New Lead Card should be displayed")
+public void new_lead_card_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks Create Form under New Lead Card")
+public void user_clicks_create_form_under_new_lead_card() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Add New Lead form should be displayed")
+public void add_new_lead_form_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+at ✽.user clicks the plus icon(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:70)
+]]>
+            </full-stacktrace>
+          </exception> <!-- io.cucumber.testng.UndefinedStepException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:37 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:37 IST" duration-ms="65" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["verify New Lead textboxes"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["CRM Manager Dashboard page validation"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="io.cucumber.testng.UndefinedStepException">
+            <message>
+              <![CDATA[The step 'user clicks the plus icon on dashboard' and 12 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks the plus icon on dashboard")
+public void user_clicks_the_plus_icon_on_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks Create Form under New Lead")
+public void user_clicks_create_form_under_new_lead() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Lead Contact Name textbox should be displayed")
+public void lead_contact_name_textbox_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("contact number textbox shoulde be displayed")
+public void contact_number_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("company organization textbox shoulde be displayed")
+public void company_organization_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Email address textbox should be displayed")
+public void email_address_textbox_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Estimated lead value textbox shoulde be displayed")
+public void estimated_lead_value_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Requirements summary textbox shoulde be displayed")
+public void requirements_summary_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("internal sales notes textbox shoulde be displayed")
+public void internal_sales_notes_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Assigned representative dropdown should be displayed")
+public void assigned_representative_dropdown_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Lead source channel dropdown should be displayed")
+public void lead_source_channel_dropdown_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Add Lead buton should be displayed")
+public void add_lead_buton_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Cancel button should be displayed")
+public void cancel_button_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks the plus icon on dashboard' and 12 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks the plus icon on dashboard")
+public void user_clicks_the_plus_icon_on_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks Create Form under New Lead")
+public void user_clicks_create_form_under_new_lead() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Lead Contact Name textbox should be displayed")
+public void lead_contact_name_textbox_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("contact number textbox shoulde be displayed")
+public void contact_number_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("company organization textbox shoulde be displayed")
+public void company_organization_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Email address textbox should be displayed")
+public void email_address_textbox_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Estimated lead value textbox shoulde be displayed")
+public void estimated_lead_value_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Requirements summary textbox shoulde be displayed")
+public void requirements_summary_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("internal sales notes textbox shoulde be displayed")
+public void internal_sales_notes_textbox_shoulde_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Assigned representative dropdown should be displayed")
+public void assigned_representative_dropdown_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Lead source channel dropdown should be displayed")
+public void lead_source_channel_dropdown_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Add Lead buton should be displayed")
+public void add_lead_buton_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Cancel button should be displayed")
+public void cancel_button_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+at ✽.user clicks the plus icon on dashboard(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:77)
+]]>
+            </full-stacktrace>
+          </exception> <!-- io.cucumber.testng.UndefinedStepException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:37 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:38 IST" duration-ms="90" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["verify input functionality of textboxes & dropdowns"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["CRM Manager Dashboard page validation"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="io.cucumber.testng.UndefinedStepException">
+            <message>
+              <![CDATA[The step 'user clicks the plus icon on dashboard page' and 9 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks the plus icon on dashboard page")
+public void user_clicks_the_plus_icon_on_dashboard_page() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in lead Contact Name textbox")
+public void user_enters_in_lead_contact_name_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in contact number textbox")
+public void user_enters_in_contact_number_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in company organization textbox")
+public void user_enters_in_company_organization_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in Email address textbox")
+public void user_enters_in_email_address_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in estimated lead value textbox")
+public void user_enters_in_estimated_lead_value_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in requirements summary textbox")
+public void user_enters_in_requirements_summary_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in internal sales notes")
+public void user_enters_in_internal_sales_notes(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks Add Lead button")
+public void user_clicks_add_lead_button() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("all entered textbox values should be displayed correctly")
+public void all_entered_textbox_values_should_be_displayed_correctly() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks the plus icon on dashboard page' and 9 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks the plus icon on dashboard page")
+public void user_clicks_the_plus_icon_on_dashboard_page() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in lead Contact Name textbox")
+public void user_enters_in_lead_contact_name_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in contact number textbox")
+public void user_enters_in_contact_number_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in company organization textbox")
+public void user_enters_in_company_organization_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in Email address textbox")
+public void user_enters_in_email_address_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in estimated lead value textbox")
+public void user_enters_in_estimated_lead_value_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in requirements summary textbox")
+public void user_enters_in_requirements_summary_textbox(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user enters {string} in internal sales notes")
+public void user_enters_in_internal_sales_notes(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks Add Lead button")
+public void user_clicks_add_lead_button() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("all entered textbox values should be displayed correctly")
+public void all_entered_textbox_values_should_be_displayed_correctly() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+at ✽.user clicks the plus icon on dashboard page(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:93)
+]]>
+            </full-stacktrace>
+          </exception> <!-- io.cucumber.testng.UndefinedStepException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method signature="runScenario(io.cucumber.testng.PickleWrapper,io.cucumber.testng.FeatureWrapper)[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:38 IST" name="runScenario" description="Runs Cucumber Scenarios" data-provider="scenarios" finished-at="2026-12-24T14:16:38 IST" duration-ms="40" status="FAIL">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA["verify Add New Lead dropdown functionality"]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA["CRM Manager Dashboard page validation"]]>
+              </value>
+            </param>
+          </params>
+          <exception class="io.cucumber.testng.UndefinedStepException">
+            <message>
+              <![CDATA[The step 'user clicks Asigned Representative dropdown' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks Asigned Representative dropdown")
+public void user_clicks_asigned_representative_dropdown() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Asigned Representative dropdown options should be displayed")
+public void asigned_representative_dropdown_options_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks Lead Source Channel dropdown")
+public void user_clicks_lead_source_channel_dropdown() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Lead Source Channel dropdown options should be visible")
+public void lead_source_channel_dropdown_options_should_be_visible() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[io.cucumber.testng.UndefinedStepException: The step 'user clicks Asigned Representative dropdown' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@When("user clicks Asigned Representative dropdown")
+public void user_clicks_asigned_representative_dropdown() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Asigned Representative dropdown options should be displayed")
+public void asigned_representative_dropdown_options_should_be_displayed() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("user clicks Lead Source Channel dropdown")
+public void user_clicks_lead_source_channel_dropdown() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("Lead Source Channel dropdown options should be visible")
+public void lead_source_channel_dropdown_options_should_be_visible() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+at ✽.user clicks Asigned Representative dropdown(file:///C:/Users/Admin/eclipse-workspace/crm_manager_panel/src/test/resources/feature/dashboard.feature:106)
+]]>
+            </full-stacktrace>
+          </exception> <!-- io.cucumber.testng.UndefinedStepException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- runScenario -->
+        <test-method is-config="true" signature="tearDownClass()[pri:0, instance:testRunner.TestRunner@27462a88]" started-at="2026-12-24T14:16:38 IST" name="tearDownClass" finished-at="2026-12-24T14:16:38 IST" duration-ms="142" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDownClass -->

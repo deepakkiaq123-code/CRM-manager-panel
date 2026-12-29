@@ -118,5 +118,16 @@ import org.openqa.selenium.NoSuchWindowException;
 		public String getCssValue(By locator, String propertyName) {
 			return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getCssValue(propertyName);
 		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 
 }

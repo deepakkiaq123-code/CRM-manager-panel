@@ -32,6 +32,7 @@ public class DashboardSteps {
 	public void crm_manager_dashboard_page_should_be_displayed() {
 	    Assert.assertTrue(dp.isDashboardpageDisplayed() , "Dashboard page is not displayed" );
 	}
+
 	
 //---------------------------------------------------------------------------------------------------------------------------------
 
@@ -162,6 +163,28 @@ public class DashboardSteps {
 	
 //----------------------------------------------------------------------------------------------------------------------	
 	
+	@When("user clicks the plus icon")
+	public void user_clicks_the_plus_icon() {
+	   dp.clickAddBtn();
+	}
+	
+	@Then("Add New CRM Record should be displayed")
+	public void Add_New_CRM_Record_should_be_displayed() {
+	    Assert.assertTrue(dp.isAddNewCRMHeadingDisplayed() , "Add New CRM Record is not displayed");
+	}
+	
+	@When("user clicks Create Form under New Lead Card")
+	public void user_clicks_create_form_under_new_lead_card() {
+	      dp.clickNewLeadContainer();
+	}
+	
+	@Then("Add New Lead form should be displayed")
+	public void add_new_lead_form_should_be_displayed() {
+	   Assert.assertTrue(dp.isAddNewLeadFormDisplayed() , "Add new Lead Formpage is not displayed");
+	}
+	
+//-------------------------------------------------------------------------------------------------------------------
+	
 	@When("user clicks the plus icon on dashboard")
 	public void user_clicks_the_plus_icon_on_dashboard() {
 	    dp.clickAddBtn();
@@ -289,115 +312,46 @@ public class DashboardSteps {
 	
 	@Then("Asigned Representative dropdown options should be displayed")
 	public void asigned_representative_dropdown_options_should_be_displayed() {
-	    dp.selectLeadSourceChannelDD();
+	  // Assert.assertTrue(dp.isAssignedRepOptionsDisplayed() , "Assigned rep dropdown is not displayed");
 	}
 	
 	@When("user clicks Lead Source Channel dropdown")
 	public void user_clicks_lead_source_channel_dropdown() {
-	   
+	   dp.selectLeadSourceChannelDD();
 	}
 	
 	@Then("Lead Source Channel dropdown options should be visible")
 	public void lead_source_channel_dropdown_options_should_be_visible() {
-	    
+	  //  Assert.assertTrue(dp.isLeadSourceOptionsDisplayed() , "Lead source options not displayed");
 	}
 
 	
 //------------------------------------------------------------------------------------------------------------------------
-	/*
+	
 	 	
 	@When("user clicks plus icon")
 	public void user_clicks_plus_icon() {
-	   
+	   // Need to get locator ?
 	}
 	
 	@Then("Filter Record Type Textbox should be displayed")
 	public void filter_record_type_textbox_should_be_displayed() {
-	    
+	    Assert.assertTrue(dp.isFilterRecordBoxDisplayed() , "Filter bos is not displayed");
 	}
 	
 	@When("user enters {string} in filter Record Type textbox")
-	public void user_enters_in_filter_record_type_textbox(String string) {
-	 
+	public void user_enters_in_filter_record_type_textbox(String text) {
+	   dp.enterFilterRecordText(text);
 	}
 	
-	@Then("matching CRM should be displayed")
-	public void matching_crm_should_be_displayed() {
-	   
+	@Then("{string} should be displayed")
+	public void crm_should_be_displayed(String crmName) {
+	   // need to find dynamic locators
 	}
 
-//------------------------------------------------------------------------------------------------------------------------
+//------------------------------------------------------------------------------------------------------------------
+ 
 
-	@When("user clicks plus icon button on dashboard")
-	public void user_clicks_plus_icon_button_on_dashboard() {
-	    
-	}
-	
-	@Then("Add New CRM popup should be displayed")
-	public void add_new_crm_popup_should_be_displayed() {
-	    
-	}
-	
-	@Then("{string} button should be displayed")
-	public void button_should_be_displayed(String string) {
-	   
-	}
-	
-	@When("user clicks {string} button")
-	public void user_clicks_button(String string) {
-	    
-	}
-
-//----------------------------------------------------------------------------------------------------------------------
-
-	@When("user clicks plus icon button on dashboard")
-	public void user_clicks_plus_icon_button_on_dashboard() {
-	    
-	}
-	
-	@Then("Add New CRM popup should be displayed")
-	public void add_new_crm_popup_should_be_displayed() {
-	    
-	}
-	
-	@Then("{string} button should be displayed")
-	public void button_should_be_displayed(String string) {
-	    
-	}
-	
-	@When("user clicks {string} button")
-	public void user_clicks_button(String string) {
-	    
-	}
-
-//----------------------------------------------------------------------------------------------------------------------
-
-	@When("user clicks the plus icon")
-	public void user_clicks_the_plus_icon() {
-	   
-	}
-	
-	@Then("New Lead Card should be displayed")
-	public void new_lead_card_should_be_displayed() {
-	    
-	}
-	
-	@When("user clicks Create Form under New Lead Card")
-	public void user_clicks_create_form_under_new_lead_card() {
-	    
-	}
-	
-	@Then("Add New Lead form should be displayed")
-	public void add_new_lead_form_should_be_displayed() {
-	   
-	}
-
-
-*/
-
-
-	
-	
 	
 //	@When("user clicks plus icon button on dashboard")
 //	public void user_clicks_plus_icon_button_on_dashboard() {
@@ -414,6 +368,10 @@ public class DashboardSteps {
 //	    
 //	}
 
+//------------------------------------------------------------------------------------------------------------
+	
+	
+	
 	
 	
 
