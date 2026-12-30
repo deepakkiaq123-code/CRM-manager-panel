@@ -118,85 +118,84 @@ Then Lead Source Channel dropdown options should be visible
 
 
 
-@dashboard
 Scenario: verify New Deal Create Form 
 When user clicks the plus icon on dashboard and clicks New Deal Container    
 Then New Deal Form should be displayed 
 
-@dashboard
-Scenario: verify all fields in New Deal Form 
-Then customer entity dropdown should be displayed     
-And Deal name textbox should be displayed     
-And Deal value textbox should be displayed    
-And Stage dropdown should be displayed       
-And Probability dropdown should be displayed 
+
+Scenario: verify all fields in New Deal Form      
+Then Deal name textbox should be displayed     
+And Deal value textbox should be displayed          
+And Probability textbox should be displayed 
 And Expected close date field should be displayed      
 And Notes textbox should be displayed     
 And Add Deal button should be displayed
 And Cancel button should be displayed        
 
-@dashboard
+
 Scenario: verify dropdown 
 When user clicks on customer entity dropdown 
 Then customer entity dropdown options should be displayed 
 When user clicks on stage dropdown    
 Then stage dropdown options should be displayed    
 
-@dashboard
+
 Scenario: verify Deal Name TextBox 
 When user enters "CRM application Project" in Deal Name 
 Then Deal Name should contain "CRM application Project"
 
-@dashboard
+
 Scenario: verify Deal Value textbox   
 When user enters "43000" in Deal Value textbox   
 Then Deal Value should contain "43000" 
 
-@dashboard
+
 Scenario: verify Probability textbox   
 When user enters "75" in probability textbox              
 Then probability textbox should contain "75" 
 
-@dashboard
+
 Scenario: verify Notes textbox 
 When user enters "Initial negotiation started" in Notes textbox     
 Then notes textbox should contain "Initial negotiation started"
 
-@dashboard
+
 Scenario: verify Expected close date field 
 When user clicks on Expected Close Date  
 Then Date Picker should be displayed 
 
-@dashboard
+
 Scenario: verify Add New Deal button without mandatory fields  
 When user clicks the Add New Deal button without entering mandatory fields  
 Then Deal should not be created  
 And appropriate validation message should be displayed  
 
-@dashboard
+
 Scenario: verify Cancel button 
 When user clicks on Cancel button 
 Then Add New Deal form should be closed 
 
-@dashboard
+
 Scenario: verify close button 
 When user clicks on close button 
 Then Add New Deal form should be closed 
 
-@dashboard
+
 Scenario: verify Add New button with mandatory fields entered  
 When user enters all mandatory fields 
 And user clicks Add Deal button
 Then Deal should be created successfully 
 
- 
+
 #---------------========================------------------------========================---------------=============----------
 
+
+@dashboard
 Scenario: verify Create New Quotation Form is displayed 
 When user clicks the plus icon on dashboard and clicks New Quotation container 
 Then create new quotation form should be displayed 
 
-
+@dashboard
 Scenario: verify quotation form fields
 When user clicks on create new quotation container
 Then customer name entity dropdown should be displayed 
@@ -205,56 +204,60 @@ And initial status tier dropdown should be displayed
 And line item pricing breakdown section should be displayed 
 And add item button should be displayed 
 And generate quotation button should be displayed 
-Then Cancel-button should be displayed 
+Then Cancel button in quotation form should be displayed 
 
-
+@dashboard
 Scenario: verify quotation owner / created by textbox 
 When user clicks on create new quotation container    
 And user enters "Jack" in textbox 
 Then "Jack" should be displayed on textbox   
 
-
+@dashboard
 Scenario: verify customer dropdown functionality 
 When user clicks on create new quotation container
 And user selects a customer name from dropdown    
 Then selected customer name should be displayed 
 
+@dashboard
 Scenario: verify initial status tier dropdown functionality 
 When user clicks on create new quotation container
 And user selects initial status tier dropdown 
 Then selected status tier should be displayed 
 
+@dashboard
 Scenario: verify add item button functionality 
 When user clicks on create new quotation container
-And user clicks on add item button
+And user clicks on add item button in create new quotation form   
 Then new line item should be displayed 
 
-
+@dashboard
 Scenario: verify delete item functionality 
 When user clicks on create new quotation container
 And user clicks on add item button 
+Then item should be added         
 And user clicks on delete item button 
 Then item should be removed   
 
-
+@dashboard
 Scenario: verify mandatory field validation
 When user clicks on create new quotation container
 And user clicks on generate quotation button
 Then mandatory field validation messages should be displayed 
 
-
+@dashboard
 Scenario: verify quotation total calculation 
 When user clicks on create new quotation container   
 And user enters line item details 
 Then subtotal should be calculated correctly 
 And executive discount should be calculated correctly   
 
-
+@dashboard
 Scenario: verify Cancel button functionality 
 When user clicks on create new quotation container
 And user user clicks on cancel button 
 Then create new quotation container should be closed 
 
+@dashboard
 Scenario: verify close icon functionality 
 When user clicks on create new quotation container
 And user clicks on close icon 
@@ -267,6 +270,7 @@ Then create new quotation container should be closed
 Scenario: verify add new customer form is displayed 
 When user clicks clicks the plus icon on dashboard and clicks New Customer Account container     
 Then Add new customer form is displayed    
+
 
 Scenario: verify Add New Customer form fields 
 When user clicks on Add New Customer container 
@@ -310,6 +314,7 @@ When user clicks on Add New Customer container
 And user clicks Add Customer button without entering mandatary fields    
 Then user should see mandatory field validation message    
 
+
 Scenario: verify Cancel button    
 When user clicks on Add New Customer container 
 And user clicks Cancel button on Add New Customer formpage     
@@ -352,6 +357,7 @@ When user clicks on Support Ticket container and support ticket container is dis
 And user selects Customer/Contact Name dropdown 
 Then selected name should be displayed 
 
+
 Scenario: verify Issue Category dropdown functionality 
 When user clicks on Support Ticket container and support ticket container is displayed    
 And user selects Issue Category dropdown  
@@ -363,6 +369,7 @@ When user clicks on Support Ticket container and support ticket container is dis
 And user selects assigned support specialist dropdown 
 Then selected name person should be displayed     
 
+
 Scenario: verify checkboxes 
 When user clicks on Support Ticket container and support ticket container is displayed 
 And user clicks Send Automatic email acknowledgment checkbox 
@@ -370,10 +377,12 @@ Then Send Automatic email acknowledgment checkbox is selected
 When user clicks Executive Escalation Alert checkbox 
 Then Executive Escalation Alert checkbox is selected    
 
+
 Scenario: verify submit and dispatch ticket button  
 When user clicks on Support Ticket container and support ticket container is displayed 
 And user clicks submit and dispatch ticket button without entering mandatary fields  
 Then user should see field validation message   
+
 
 Scenario: verify Cancel button
 When user clicks on Support Ticket container and support ticket container is displayed 

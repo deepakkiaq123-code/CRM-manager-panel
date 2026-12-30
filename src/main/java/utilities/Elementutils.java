@@ -87,7 +87,26 @@ import org.openqa.selenium.NoSuchWindowException;
 			element.clear();
 			element.sendKeys(value);
 		}
+		
+		
+		
+		
+		
+//      I added this extra for string numbers		
+//      sendkeys for int 
+		public void sendkeys(By locator ,int value) {
+			
+			 WebDriverWait wait = new WebDriverWait(driver,Duration.ofSeconds(20));
+			 WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+			 element.clear();
+			 element.sendKeys(String.valueOf(value));
+	    }
 
+		
+		
+		
+		
+		
 //	    Getting the text from element
 		public String getText(By locator) {
 

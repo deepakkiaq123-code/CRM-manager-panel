@@ -192,7 +192,7 @@ public class DashboardSteps {
 	
 	@When("user clicks Create Form under New Lead")
 	public void user_clicks_create_form_under_new_lead() {
-	   dp.clickNewDealContainer();
+	   dp.clickNewLeadContainer();
 	}
 	
 	@Then("Lead Contact Name textbox should be displayed")
@@ -350,25 +350,440 @@ public class DashboardSteps {
 	}
 
 //------------------------------------------------------------------------------------------------------------------
- 
+
 
 	
-//	@When("user clicks plus icon button on dashboard")
-//	public void user_clicks_plus_icon_button_on_dashboard() {
-//	    dp.clickAddBtn();
-//	}
-//	
-//	@Then("Add New CRM popup should be displayed")
-//	public void add_new_crm_popup_should_be_displayed() {
-//	   Assert.assertTrue(dp.isCRMrecordPageDisplayed() , "CRM Record page is not displayed");
-//	}
-//	
-//	@Then("{string} button should be displayed")
-//	public void button_should_be_displayed(String string) {
-//	    
+	@When("user clicks the plus icon on dashboard and clicks New Deal Container")
+	public void user_clicks_the_plus_icon_on_dashboard_and_clicks_new_deal_container() {
+	    dp.clickNewDealContainer();
+	}
+	
+	@Then("New Deal Form should be displayed")
+	public void new_deal_form_should_be_displayed() {
+	    Assert.assertTrue(dp.isNewDealFormDisplayed() , "New Deal Form is not displayed");
+	}
+//-----------------------------------------------------
+	
+	
+	@Then("Deal name textbox should be displayed")
+	public void deal_name_textbox_should_be_displayed() {
+	    Assert.assertTrue(dp.isdealNameTextboxDisplayed() , "New Deal Name Textbox is not displayed");
+	}
+	
+	@Then("Deal value textbox should be displayed")
+	public void deal_value_textbox_should_be_displayed() {
+	   Assert.assertTrue(dp.isDealValueTextboxDisplayed() , "Deal value textbox is not displayed");
+	}
+	
+	@Then("Probability textbox should be displayed")
+	public void probability_dropdown_should_be_displayed() {
+	    Assert.assertTrue(dp.isDealValueTextboxDisplayed() , "Deal value textbox is not displayed");
+	}
+	
+	@Then("Expected close date field should be displayed")
+	public void expected_close_date_field_should_be_displayed() {
+	   Assert.assertTrue(dp.isDateFieldDisplayed() , "Date field is not displayed");
+	}
+	
+	@Then("Notes textbox should be displayed")
+	public void notes_textbox_should_be_displayed() {
+	    Assert.assertTrue(dp.isNotesTextboxDisplayed() , "Notes textbox is not displayed");
+	}
+	
+	@Then("Add Deal button should be displayed")
+	public void add_deal_button_should_be_displayed() {
+	    Assert.assertTrue(dp.isAddDealButtonDisplayed() , "Add deal button is not displayed");
+	}
+//-------------------------------------------------------------------------------------------------------------
+	
+	@When("user clicks on customer entity dropdown")
+	public void user_clicks_on_customer_entity_dropdown() {
+	    dp.clickCustomerEntityDropdown();
+	}
+	
+	@Then("customer entity dropdown options should be displayed")
+	public void customer_entity_dropdown_options_should_be_displayed() {
+	    Assert.assertTrue(dp.isCustomerEntityDD_displayed() , "Customer entity dropdown options are not displayed");
+	}
+	
+	@When("user clicks on stage dropdown")
+	public void user_clicks_on_stage_dropdown() {
+	    dp.clickStagedDropdown();
+	}
+	
+	@Then("stage dropdown options should be displayed")
+	public void stage_dropdown_options_should_be_displayed() {
+	    Assert.assertTrue(dp.isStagedDropdownDisplayed() , "Staged dropdown is not displayed");
+	}
+	
+//--------------------------------------------------------------------------------------------------------------------	
+	
+	@When("user enters {string} in Deal Name")
+	public void user_enters_in_deal_name(String string) {
+	 
+	}
+	
+	@Then("Deal Name should contain {string}")
+	public void deal_name_should_contain(String string) {
+	    
+	}
+	
+//---------------------------------------------------------------------------
+	
+	@When("user enters {string} in Deal Value textbox")
+	public void user_enters_in_deal_value_textbox(String string) {
+	    
+	}
+	
+	@Then("Deal Value should contain {string}")
+	public void deal_value_should_contain(String string) {
+	   
+	}
+	
+//-------------------------------------------------------------------------------
+	
+	@When("user enters {string} in probability textbox")
+	public void user_enters_in_probability_textbox(String string) {
+	    
+	}
+	
+	@Then("probability textbox should contain {string}")
+	public void probability_textbox_should_contain(String string) {
+	   
+	}
+	
+//---------------------------------------------------------------------------------
+	
+	@When("user enters {string} in Notes textbox")
+	public void user_enters_in_notes_textbox(String string) {
+	   
+	}
+	
+	@Then("notes textbox should contain {string}")
+	public void notes_textbox_should_contain(String string) {
+	    
+	}
+
+//-----------------------------------------------------------------------------------
+	
+	@When("user clicks on Expected Close Date")
+	public void user_clicks_on_expected_close_date() {
+	    
+	}
+	
+	@Then("Date Picker should be displayed")
+	public void date_picker_should_be_displayed() {
+	    
+	}
+
+//-----------------------------------------------------------------------------------
+	
+	@When("user clicks the Add New Deal button without entering mandatory fields")
+	public void user_clicks_the_add_new_deal_button_without_entering_mandatory_fields() {
+	    
+	}
+	
+	@Then("Deal should not be created")
+	public void deal_should_not_be_created() {
+	    
+	}
+	
+	@Then("appropriate validation message should be displayed")
+	public void appropriate_validation_message_should_be_displayed() {
+	    
+	}
+	
+//-----------------------------------------------------------------------------------------
+	
+	@When("user clicks on Cancel button")
+	public void user_clicks_on_cancel_button() {
+	    
+	}
+	
+/*	@Then("Add New Deal form should be closed")
+	public void add_new_deal_form_should_be_closed() {
+	   
+	}
+*/
+//----------------------------------------------------------------------------------------
+	
+	@When("user clicks on close button")
+	public void user_clicks_on_close_button() {
+	  
+	}
+	
+	@Then("Add New Deal form should be closed")
+	public void add_new_deal_form_should_be_closed() {
+	    
+	}
+
+//---------------------------------------------------------------------------------
+	
+	@When("user enters all mandatory fields")
+	public void user_enters_all_mandatory_fields() {
+	    
+	}
+	
+	@When("user clicks Add Deal button")
+	public void user_clicks_add_deal_button() {
+	   
+	}
+	
+	@Then("Deal should be created successfully")
+	public void deal_should_be_created_successfully() {
+	  
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------------------------------	
+//-------------------------------------------------------------------------------------------------------------	
+	  //New Quotation container 
+	
+	
+	
+	
+	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	    dp.clickNewQuotationContainer();
+	}
+	
+	@Then("customer name entity dropdown should be displayed")
+	public void customer_name_entity_dropdown_should_be_displayed() {
+	    Assert.assertTrue(dp.isQuotation_CustomerNameDropdownDisplayed() , "Customer name dropdown is not displayed");
+	}
+	
+	@Then("quotation owner created by field should be displayed")
+	public void quotation_owner_created_by_field_should_be_displayed() {
+		Assert.assertTrue(dp.isQuotationOwnerTextboxDisplayed() , "Quotation owner textbox is not displayed");
+	}
+	
+	@Then("initial status tier dropdown should be displayed")
+	public void initial_status_tier_dropdown_should_be_displayed() {
+		Assert.assertTrue(dp.isInitialStatusDropdownDisplayed() , "Initial status tier dropdown is not displayed");
+	}
+	
+	@Then("line item pricing breakdown section should be displayed")
+	public void line_item_pricing_breakdown_section_should_be_displayed() {
+		Assert.assertTrue(dp.isLineItemBreakdownDisplayed() , "Line item pricing breakdown is not displayed");
+	}
+	
+	@Then("add item button should be displayed")
+	public void add_item_button_should_be_displayed() {
+		Assert.assertTrue(dp.isAddItemBtnDisplayed() , "Add item button is not displayed");
+	}
+	
+	@Then("generate quotation button should be displayed")
+	public void generate_quotation_button_should_be_displayed() {
+		Assert.assertTrue(dp.isGenerateQuotationBtnDisplayed() , "Generate quotation button is not displayed");
+	}
+	
+	@Then("Cancel button in quotation form should be displayed")
+	public void cancel_button_in_quotation_form_should_be_displayed() {
+		Assert.assertTrue(dp.isQuotation_CancelBtnDisplayed() , "Cancel button is not displayed");
+	}
+//-----------------------------------------------------------------------------------------------------------
+
+	
+/*	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	    
+	}
+*/	
+	@When("user enters {string} in textbox")
+	public void user_enters_in_textbox(String name) {
+	    dp.enterQuotationOwnerTextBox(name);
+	}
+	
+	@Then("{string} should be displayed on textbox")
+	public void should_be_displayed_on_textbox(String expectedText) {
+	    String actualText = dp.getOwnerName_inQuotationOwnerTextbox();
+	    
+	    Assert.assertEquals(actualText, expectedText , "Text does not match");
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	   
+	}
+*/	
+	@When("user clicks on add item button in create new quotation form")
+	public void user_clicks_on_add_item_button_in_create_new_quotation_form() {
+	   dp.click_quotationAddItemBtn();
+	}
+	
+	@Then("new line item should be displayed")
+	public void new_line_item_should_be_displayed() {
+	   Assert.assertTrue(dp.isNewLineItemDisplayed() , "New line Item is not displayed");
+	}
+	
+//------------------------------------------------------------------------------------------------------------	
+	@When("user clicks on add item button")
+	public void user_clicks_on_add_item_button() {
+	    dp.click_quotationAddItemBtn();
+	}
+	
+	@Then("item should be added")
+	public void item_should_be_added() {
+	    Assert.assertTrue(dp.isNewLineItemDisplayed() , "New Line Item is not displayed");	
+	}
+	
+	@When("user clicks on delete item button")
+	public void user_clicks_on_delete_item_button() {
+	    // to find delete svg locator 
+	}
+	
+	@Then("item should be removed")
+	public void item_should_be_removed() {
+	    boolean actualResult = dp.isNewLineItemDisplayed();
+	    
+	    Assert.assertTrue(actualResult,"New line item still exist after clicking delete icon");
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	  
+	}
+*/	
+	@When("user selects a customer name from dropdown")
+	public void user_selects_a_customer_name_from_dropdown(String option) {
+	    dp.selectDropdownOption(option);
+	}
+	
+	@Then("selected customer name should be displayed")
+	public void selected_customer_name_should_be_displayed(String expectedText) {
+	   String actualText = dp.getSelectedOption();
+	   
+	   Assert.assertEquals(actualText, expectedText , "customer name does not match");
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	   
+	}
+*/	
+	@When("user selects initial status tier dropdown")
+	public void user_selects_initial_status_tier_dropdown(String option) {
+	      dp.selectInitialStatusDD(option);
+	}
+	
+	@Then("selected status tier should be displayed")
+	public void selected_status_tier_should_be_displayed(String expectedText) {
+	    String actualText = dp.getSelectedInitialStatusOption();
+		
+	    Assert.assertEquals(actualText, expectedText , "Selected option does not match");
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+
+/*	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	    
+	}
+*/	
+	@When("user clicks on close icon")
+	public void user_clicks_on_close_icon() {
+	   // to find xpath for close icon
+	}
+	
+	@Then("create new quotation container should be closed")
+	public void create_new_quotation_container_should_be_closed() {
+	   Assert.assertFalse(dp.isCreateNewQuotationDisplayed() , "Still create new quotation form is displayed even after clicking close button");
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	   
+	}
+*/	
+	@When("user enters line item details")
+	public void user_enters_line_item_details(String option) {
+	  dp.selectNewLineItemOption(option);
+	  dp.enterLineItemValue_1(option);
+	  dp.enterLineItemValue_2(option);
+	}
+	
+	@Then("subtotal should be calculated correctly")
+	public void subtotal_should_be_calculated_correctly() {
+	   
+	}
+	
+	@Then("executive discount should be calculated correctly")
+	public void executive_discount_should_be_calculated_correctly() {
+	    
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	   
+	}
+*/	
+	@When("user clicks on generate quotation button")
+	public void user_clicks_on_generate_quotation_button() {
+	    
+	}
+	
+	@Then("mandatory field validation messages should be displayed")
+	public void mandatory_field_validation_messages_should_be_displayed() {
+	    
+	}
+
+//-----------------------------------------------------------------------------------------------------------		
+
+	@When("user clicks the plus icon on dashboard and clicks New Quotation container")
+	public void user_clicks_the_plus_icon_on_dashboard_and_clicks_new_quotation_container() {
+	    
+	}
+	
+	@Then("create new quotation form should be displayed")
+	public void create_new_quotation_form_should_be_displayed() {
+	    
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*	@When("user clicks on create new quotation container")
+	public void user_clicks_on_create_new_quotation_container() {
+	    
+	}
+*/	
+	@When("user user clicks on cancel button")
+	public void user_user_clicks_on_cancel_button() {
+	   
+	}
+	
+//	@Then("create new quotation container should be closed")
+//	public void create_new_quotation_container_should_be_closed() {
+//	  
 //	}
 
-//------------------------------------------------------------------------------------------------------------
+	
+//-----------------------------------------------------------------------------------------------------------	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	

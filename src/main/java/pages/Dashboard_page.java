@@ -4,8 +4,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
-
-import antlr.collections.List;
+import java.util.List;
+//import antlr.collections.List;
 import junit.framework.Assert;
 import utilities.Elementutils;
 
@@ -62,7 +62,8 @@ public class Dashboard_page {
 		
 	
 	//New Deal DivisionBox
-	private By addNewDealText       = By.xpath("//h2[text()='Add New Deal']");
+	private By newDealDivision      = By.xpath("//h3[normalize-space()='New Deal']/ancestor::div[contains(@class,'group')]");
+	private By addNewDealFormpage   = By.xpath("//h2[text()='Add New Deal']");
 	private By customerEntityDD     = By.xpath("//select[@name='customerentity']");
 	private By dealNameBox          = By.xpath("//input[@name='dealname']");
 	private By dealValueBox         = By.xpath("//input[@name='dealvalue']");
@@ -77,13 +78,18 @@ public class Dashboard_page {
 	
 	
 	//New Quotation DivisionBox
-	private By customerName         = By.xpath("//select[@name='leadId']"); 
+	private By newQuotationDivision = By.xpath("//h3[normalize-space()='New Quotation']/ancestor::div[contains(@class,'group')]");
+	private By createNewQuotation   = By.xpath("//h2[text()='Create New Quotation']");
+	private By customerNameDD       = By.xpath("//select[@name='leadId']"); 
 	private By quotationOwner       = By.xpath("//input[@name='address']");
-	private By initialStatusTier    = By.xpath("//select[@name='initialStatus']");
+	private By initialStatusTierDD  = By.xpath("//select[@name='initialStatus']");
+	private By lineItemBreakdown    = By.xpath("//h3[normalize-space()='Line Item Pricing Breakdown']");
 	private By addItem              = By.xpath("//button[text()='Add Item']");
-	
-// ADD ITEM , DELETE IEM , Check subTotal ..... pending 	
-	
+	private By newLineItem          = By.xpath("//select[@name='lineItems.0.productId']");
+	private By lineItemInputbox_1   = By.xpath("//input[@placeholder='Qty']");
+	private By lineItemInputbox_2   = By.xpath("//input[@placeholder='Unit price']");
+	private By subTotalBox          = By.xpath("//span[@class='w-24 text-right text-sm font-bold text-blue-800']");
+	private By deleteIcon           = By.xpath(""); //need to findxpath 	
 	private By generateQuotationBtn = By.xpath("//button[text()='Genearate Quotation']");
 	private By newQuotationCancelBtn= By.xpath("//button[text()='Cancel']");
 //  x (close icon) svg element -- locators ????
@@ -217,7 +223,7 @@ public class Dashboard_page {
 	}
 //------------------------===================-------------------------	
 	
-	public void clickNewDealContainer() {
+	public void clickNewLeadContainer() {
 		utils.click(newLeadDivision);
 	}
 	
@@ -342,33 +348,185 @@ public class Dashboard_page {
 		return utils.isDisplayed(addNewCRMHeading);
 	}
 	
-	public void clickNewLeadContainer() {
-		utils.click(newLeadDivision);
-	}
-	
 	public boolean isAddNewLeadFormDisplayed() {
 		return utils.isDisplayed(addNewLeadFormpage);
 	}
 	
+//------------------------------------------------------------------------
+	
+	public void clickNewDealContainer() {
+		utils.click(newDealDivision);
+	}
+	
+	public boolean isNewDealFormDisplayed() {
+		return utils.isDisplayed(addNewDealFormpage);
+	}
+	
+	public boolean isdealNameTextboxDisplayed() {
+		return utils.isDisplayed(dealNameBox);
+	}
+	public boolean isDealValueTextboxDisplayed() {
+		return utils.isDisplayed(dealValueBox);
+	}
+	public boolean isProbabilityTextboxDisplayed() {
+		return utils.isDisplayed(probabilityBox);
+	}
+	public boolean isDateFieldDisplayed() {
+		return utils.isDisplayed(selectDate);
+	}
+	public boolean isNotesTextboxDisplayed() {
+		return utils.isDisplayed(notesBox);
+	}
+	public boolean isAddDealButtonDisplayed() {
+		return utils.isDisplayed(addDealBtn);
+	}
+	public boolean isCancelButtonDisplayed() {
+		return utils.isDisplayed(dealCancelBtn);
+	}
 	
 	
+//------------------------------
+	
+	public void clickCustomerEntityDropdown() {
+		utils.click(customerEntityDD);
+	}
+	public boolean isCustomerEntityDD_displayed() {
+		Select sel = new Select(driver.findElement(customerEntityDD));
+		
+		List<WebElement> options = sel.getOptions();
+		for(WebElement customerEntityDD_options : options) {
+			if(customerEntityDD_options.getText().trim().isEmpty()) {
+				return false;
+			}
+		}
+		return !options.isEmpty();
+	}
+	
+	public void clickStagedDropdown() {
+		utils.click(stageDropdown);
+	}
+	public boolean isStagedDropdownDisplayed() {
+		Select sel = new Select(driver.findElement(stageDropdown));
+		
+		List<WebElement> options = sel.getOptions();
+		for(WebElement stagedropdown_options : options) {
+			if(stagedropdown_options.getText().trim().isEmpty()) {
+				return false;
+			}
+		}
+		return !options.isEmpty();
+	}
+//--------------===========---------------------====================----------------  
+	
+	//QUOTATION Container
 	
 	
+	public void clickNewQuotationContainer() {
+		utils.click(newQuotationDivision);
+	}
 	
+	public boolean isQuotation_CustomerNameDropdownDisplayed() {
+		return utils.isDisplayed(customerNameDD);
+	}
 	
+	public boolean isQuotationOwnerTextboxDisplayed() {
+		return utils.isDisplayed(quotationOwner);
+	}
 	
+	public boolean isInitialStatusDropdownDisplayed() {
+		return utils.isDisplayed(initialStatusTierDD);
+	}
 	
+	public boolean isLineItemBreakdownDisplayed() {
+		return utils.isDisplayed(lineItemBreakdown);
+	}
 	
+	public boolean isAddItemBtnDisplayed() {
+		return utils.isDisplayed(addItem);
+	}
 	
+	public boolean isGenerateQuotationBtnDisplayed() {
+		return utils.isDisplayed(generateQuotationBtn);
+	}
 	
+	public boolean isQuotation_CancelBtnDisplayed() {
+		return utils.isDisplayed(newQuotationCancelBtn);
+	}
 	
+//-------------------------------------------------------------
 	
+	public void enterQuotationOwnerTextBox(String name) {
+		utils.clear(quotationOwner);
+		utils.sendKeys(quotationOwner, name);
+	}
 	
+	public String getOwnerName_inQuotationOwnerTextbox() {
+		return utils.getAttribute(quotationOwner, "value");
+	}
 	
+	public void click_quotationAddItemBtn() {
+		utils.click(addItem);
+	}
 	
+	public boolean isNewLineItemDisplayed() {
+		return utils.isDisplayed(newLineItem);
+	}
 	
+	public void clickCustomerNameDD() {
+		utils.click(customerNameDD);
+	}
 	
+	public void selectDropdownOption(String option_1) {
+		Select sel = new Select(driver.findElement(customerNameDD));
+		
+		sel.selectByContainsVisibleText(option_1);	
+	}
 	
+	public String getSelectedOption() {
+		return utils.getAttribute(customerNameDD, "value");
+	}
+	
+	public void selectInitialStatusDD(String option_2) {
+		Select sel = new Select(driver.findElement(initialStatusTierDD));
+		
+		sel.selectByContainsVisibleText(option_2);
+	}
+	
+	public String getSelectedInitialStatusOption() {
+		return utils.getAttribute(initialStatusTierDD, "value");
+	}
+	
+	public boolean isCreateNewQuotationDisplayed() {
+		return utils.isDisplayed(createNewQuotation);
+	}
+
+	public void selectNewLineItemOption(String option_3) {
+		Select sel = new Select(driver.findElement(newLineItem));
+		
+		sel.selectByContainsVisibleText(option_3);
+	}
+	
+	public String getSelectedLineItemOption() {
+		return utils.getAttribute(newLineItem, "value");
+	}
+	
+	public void enterLineItemValue_1(int num1) {
+		utils.clear(lineItemInputbox_1);
+		utils.sendkeys(lineItemInputbox_1, num1);
+	}
+	
+	 public void enterLineItemValue_2(int num2) {
+		 utils.clear(lineItemInputbox_2);
+		 utils.sendkeys(lineItemInputbox_2, num2);
+	 }
+	 
+	 public void checkSubTotalBox() {
+		 int input_1 = utils.get
+		 
+		String input_1 = utils.getText(lineItemInputbox_1);
+		String input_2 = utils.getText(lineItemInputbox_2);
+		String total   = 
+	 }
 	
 	
 	
