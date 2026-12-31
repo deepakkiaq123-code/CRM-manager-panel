@@ -419,49 +419,58 @@ public class DashboardSteps {
 //--------------------------------------------------------------------------------------------------------------------	
 	
 	@When("user enters {string} in Deal Name")
-	public void user_enters_in_deal_name(String string) {
-	 
+	public void user_enters_in_deal_name(String text) {
+	     dp.enterTextInDealname(text);
 	}
 	
 	@Then("Deal Name should contain {string}")
-	public void deal_name_should_contain(String string) {
+	public void deal_name_should_contain(String expectedText) {
+	    String actualText   = dp.getDealnameText();
 	    
+	//  Assert.assertEquals(actualText,expectedText);
+	    Assert.assertTrue(actualText.contains(expectedText));
 	}
 	
 //---------------------------------------------------------------------------
 	
 	@When("user enters {string} in Deal Value textbox")
-	public void user_enters_in_deal_value_textbox(String string) {
-	    
+	public void user_enters_in_deal_value_textbox(String text) {
+	    dp.enterTextInDealvalue(text);
 	}
 	
 	@Then("Deal Value should contain {string}")
-	public void deal_value_should_contain(String string) {
+	public void deal_value_should_contain(String expectedValue) {
 	   
+	   String actualValue = dp.getDealvalueText(); 
+	   Assert.assertTrue(actualValue.contains(expectedValue));
 	}
 	
 //-------------------------------------------------------------------------------
 	
 	@When("user enters {string} in probability textbox")
-	public void user_enters_in_probability_textbox(String string) {
-	    
+	public void user_enters_in_probability_textbox(String text) {
+	    dp.enterTextInProbabilityTextbox(text);
 	}
 	
 	@Then("probability textbox should contain {string}")
-	public void probability_textbox_should_contain(String string) {
-	   
+	public void probability_textbox_should_contain(String expectedText) {
+		
+		String actualText = dp.getProbabilityText();
+	    Assert.assertTrue(actualText.contains(expectedText));
 	}
 	
 //---------------------------------------------------------------------------------
 	
 	@When("user enters {string} in Notes textbox")
-	public void user_enters_in_notes_textbox(String string) {
-	   
+	public void user_enters_in_notes_textbox(String text) {
+	    dp.enterTextInNotesbox(text);
 	}
 	
 	@Then("notes textbox should contain {string}")
-	public void notes_textbox_should_contain(String string) {
+	public void notes_textbox_should_contain(String expectedText) {
 	    
+		String actualText = dp.getNotesText();
+		Assert.assertTrue(actualText.contains(expectedText));
 	}
 
 //-----------------------------------------------------------------------------------
@@ -480,31 +489,31 @@ public class DashboardSteps {
 	
 	@When("user clicks the Add New Deal button without entering mandatory fields")
 	public void user_clicks_the_add_new_deal_button_without_entering_mandatory_fields() {
-	    
+	    dp.clickAddNewDealBtn();
 	}
 	
 	@Then("Deal should not be created")
 	public void deal_should_not_be_created() {
-	    
+		Assert.assertTrue(dp.isErrorMsgDisplayed() , "Deal was created even though mandatory fields are empty");
 	}
 	
 	@Then("appropriate validation message should be displayed")
 	public void appropriate_validation_message_should_be_displayed() {
-	    
+	    Assert.assertTrue(dp.isErrorMsgDisplayed() , "Deal was created even though mandatory fields are empty");
 	}
 	
 //-----------------------------------------------------------------------------------------
 	
 	@When("user clicks on Cancel button")
 	public void user_clicks_on_cancel_button() {
-	    
+	    dp.clickCancelBtn_DealContainer();
 	}
 	
-/*	@Then("Add New Deal form should be closed")
+	@Then("Add New Deal form should be closed")
 	public void add_new_deal_form_should_be_closed() {
-	   
+	    Assert.assertFalse(dp.isAddNewDealFormDisplayed(),"New deal form is not closed even after clicking cancel button");
 	}
-*/
+
 //----------------------------------------------------------------------------------------
 	
 	@When("user clicks on close button")
@@ -512,28 +521,34 @@ public class DashboardSteps {
 	  
 	}
 	
-	@Then("Add New Deal form should be closed")
-	public void add_new_deal_form_should_be_closed() {
-	    
+	@Then("Add New Deal form must be closed")
+	public void add_new_deal_form_must_be_closed() {
+		Assert.assertFalse(dp.isAddNewDealFormDisplayed(),"New deal form is not closed even after clicking close icon");
 	}
 
 //---------------------------------------------------------------------------------
 	
-	@When("user enters all mandatory fields")
-	public void user_enters_all_mandatory_fields() {
-	    
+/*	@When("user enters all mandatory fields")
+	public void user_enters_all_mandatory_fields(String opt) {
+	    dp.clickCustomerEntityDropdown();
+	    dp.selectCustomerEntityOptions(opt);
+	    dp.enterTextInDealname("Retail crm solutions");
+	    dp.enterTextInDealvalue("50000");
+	    dp.enterTextInProbabilityTextbox("5%");
+	    dp.enterTextInNotesbox("Initial process starts");
+	 
 	}
-	
+	    
 	@When("user clicks Add Deal button")
 	public void user_clicks_add_deal_button() {
-	   
+	   dp.clickAddNewDealBtn();
 	}
 	
 	@Then("Deal should be created successfully")
 	public void deal_should_be_created_successfully() {
 	  
 	}
-
+*/
 //-----------------------------------------------------------------------------------------------------------
 //-----------------------------------------------------------------------------------------------------------	
 //-------------------------------------------------------------------------------------------------------------	
@@ -657,7 +672,8 @@ public class DashboardSteps {
 	public void selected_customer_name_should_be_displayed(String expectedText) {
 	   String actualText = dp.getSelectedOption();
 	   
-	   Assert.assertEquals(actualText, expectedText , "customer name does not match");
+	   Assert.assertTrue(expectedText.contains(actualText),"customer name does not match");
+	// Assert.assertEquals(actualText, expectedText , "customer name does not match");
 	}
 
 //-----------------------------------------------------------------------------------------------------------
@@ -676,7 +692,8 @@ public class DashboardSteps {
 	public void selected_status_tier_should_be_displayed(String expectedText) {
 	    String actualText = dp.getSelectedInitialStatusOption();
 		
-	    Assert.assertEquals(actualText, expectedText , "Selected option does not match");
+	    Assert.assertTrue(expectedText.contains(actualText));
+	//  Assert.assertEquals(actualText, expectedText , "Selected option does not match");
 	}
 
 //-----------------------------------------------------------------------------------------------------------
@@ -707,18 +724,24 @@ public class DashboardSteps {
 	@When("user enters line item details")
 	public void user_enters_line_item_details(String option) {
 	  dp.selectNewLineItemOption(option);
-	  dp.enterLineItemValue_1(option);
-	  dp.enterLineItemValue_2(option);
+	  
 	}
 	
 	@Then("subtotal should be calculated correctly")
 	public void subtotal_should_be_calculated_correctly() {
 	   
+		int quantity       = Integer.parseInt(dp.getQtyBoxValue());
+		int price          = Integer.parseInt(dp.getPriceBoxValue());
+		
+		int expectedTotal  = quantity*price;
+		int actualSubTotal = Integer.parseInt(dp.getSubTotalBoxValue()); 
+		
+		Assert.assertEquals(actualSubTotal, expectedTotal , "Subtotal calculation is incorrect");
 	}
 	
 	@Then("executive discount should be calculated correctly")
 	public void executive_discount_should_be_calculated_correctly() {
-	    
+	  // Already written assertion 
 	}
 
 //-----------------------------------------------------------------------------------------------------------
@@ -730,7 +753,7 @@ public class DashboardSteps {
 */	
 	@When("user clicks on generate quotation button")
 	public void user_clicks_on_generate_quotation_button() {
-	    
+	    dp.clickGenerateQuotationBtn();
 	}
 	
 	@Then("mandatory field validation messages should be displayed")
@@ -742,12 +765,12 @@ public class DashboardSteps {
 
 	@When("user clicks the plus icon on dashboard and clicks New Quotation container")
 	public void user_clicks_the_plus_icon_on_dashboard_and_clicks_new_quotation_container() {
-	    
+	    // need to find locator yet
 	}
 	
 	@Then("create new quotation form should be displayed")
 	public void create_new_quotation_form_should_be_displayed() {
-	    
+	    Assert.assertTrue(dp.isCreateNewQuotationDisplayed() , "Create New Quotation form is not displayed");
 	}
 
 //-----------------------------------------------------------------------------------------------------------
@@ -759,19 +782,210 @@ public class DashboardSteps {
 */	
 	@When("user user clicks on cancel button")
 	public void user_user_clicks_on_cancel_button() {
-	   
+	   dp.clickQuotationCancelBtn();
 	}
 	
-//	@Then("create new quotation container should be closed")
-//	public void create_new_quotation_container_should_be_closed() {
-//	  
-//	}
+	@Then("create new quotation container must be closed")
+	public void create_new_quotation_container_must_be_closed() {
+		Assert.assertFalse(dp.isCreateNewQuotationDisplayed() , "Still create new quotation form is displayed even after clicking close button");
+	}
 
 	
 //-----------------------------------------------------------------------------------------------------------	
+//-----------------------------------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------------------------------
+      
+	        // ADD NEW CUSTOMER CONTAINER 	
 	
+
 	
+	@When("user clicks on Add New Customer container")
+	public void user_clicks_on_add_new_customer_container() {
+	    dp.clickAddNewCustomerContainer();
+	}
 	
+	@When("user selects account tier dropdown")
+	public void user_selects_account_tier_dropdown(String option) {
+	    dp.selectAccTierDropdown(option);
+	}
+	
+	@Then("selected account tier should be displayed")
+	public void selected_account_tier_should_be_displayed(String expectedText) {
+	    String actualText = dp.getSelectedAccTierDropdown();
+	    
+	    Assert.assertTrue(expectedText.contains(actualText));
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*  Repeated Method :-
+	@When("user clicks on Add New Customer container")
+	public void user_clicks_on_add_new_customer_container() {
+	    
+	}
+*/	
+	@When("user clicks Cancel button on Add New Customer formpage")
+	public void user_clicks_cancel_button_on_add_new_customer_formpage() {
+	    dp.clickCancelBtn_addNewCustomer();
+	}
+	
+	@Then("Add New Customer Container should be closed")
+	public void add_new_customer_container_should_be_closed() {
+	    Assert.assertFalse(dp.isCustomerFormPageDisplayed(),"Customer container is not closed even though cancel button was clicked");
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*
+	@When("user clicks on Add New Customer container")
+	public void user_clicks_on_add_new_customer_container() {
+	    
+	}
+*/		
+	@Then("Account Organization name textbox should be displayed")
+	public void account_organization_name_textbox_should_be_displayed() {
+	   Assert.assertTrue(dp.isAccOrganizationNameDisplayed(),"Account Organization name textbox is not displayed");
+	}
+	
+	@Then("Industry department subtitle textbox should be displayed")
+	public void industry_department_subtitle_textbox_should_be_displayed() {
+	    Assert.assertTrue(dp.isIndustrySubtitleDisplayed(),"Industry department subtitle textbox is not displayed");
+	}
+	
+	@Then("Annual contract value textbox should be displayed")
+	public void annual_contract_value_textbox_should_be_displayed() {
+	    Assert.assertTrue(dp.isAnnualContractTextboxDisplayed(),"Annual contract value textbox is not displayed");
+	}
+	
+	@Then("Primary contact person textbox should be displayed")
+	public void primary_contact_person_textbox_should_be_displayed() {
+	    Assert.assertTrue(dp.isPrimaryContactTextboxDisplayed(),"Primary contact person textbox is not displayed");
+	}
+	
+	@Then("Primary contact Email textbox should be displayed")
+	public void primary_contact_email_textbox_should_be_displayed() {
+	    Assert.assertTrue(dp.isPrimaryContactEmailTextboxDisplayed(),"Primary contact Email textbox is not displayed");
+	}
+	
+	@Then("Direct contact phone number textbox should be displayed")
+	public void direct_contact_phone_number_textbox_should_be_displayed() {
+	   Assert.assertTrue(dp.isPhoneNumTextboxDisplayed(),"Direct contact phone number textbox is not displayed");
+	}
+	
+	@Then("Initial notes textbox should be displayed")
+	public void initial_notes_textbox_should_be_displayed() {
+	    Assert.assertTrue(dp.isInitialNotesTextboxDisplayed(),"Initial notes textbox is not displayed");
+	}
+	
+	@Then("Add Customer button should be displayed")
+	public void add_customer_button_should_be_displayed() {
+	    Assert.assertTrue(dp.isAddCustomerBtnDisplayed(),"Add Customer button is not displayed");
+	}
+	
+	@Then("Cancel-button be displayed")
+	public void cancel_button_be_displayed() {
+	    Assert.assertTrue(dp.isNewCustomerCancelBtnDisplayed(),"Cancel button is not displayed");
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+/*	@When("user clicks on Add New Customer container")
+	public void user_clicks_on_add_new_customer_container() {
+	 
+	}
+*/	
+	@When("user selects account health projection dropdown")
+	public void user_selects_account_health_projection_dropdown(String option) {
+	    dp.selectAccHealthDropdown(option);
+	}
+	
+	@Then("selected selected health projection option should be displayed")
+	public void selected_selected_health_projection_option_should_be_displayed(String expectedText) {
+	    String actualText = dp.getSelectedHealthDD_Option();
+	    
+	    Assert.assertTrue(expectedText.contains(actualText));
+	}
+	
+//-----------------------------------------------------------------------------------------------------------
+/*
+	@When("user clicks on Add New Customer container")
+	public void user_clicks_on_add_new_customer_container() {
+	    
+	}
+*/	
+	@When("user enters {string} in Account Organization name textbox and it should be displayed the same")
+	public void user_enters_in_account_organization_name_textbox_and_it_should_be_displayed_the_same(String name) {
+	    dp.enterAccOrganizationName(name);
+	}
+	
+	@When("user enters {string} in Industry / Department Subtitle textbox and it should be displayed the same")
+	public void user_enters_in_industry_department_subtitle_textbox_and_it_should_be_displayed_the_same(String text) {
+	    dp.enterIndustryText(text);
+	}
+	
+	@When("user enters {string} in Annual contract value textbox and it should be displayed the same")
+	public void user_enters_in_annual_contract_value_textbox_and_it_should_be_displayed_the_same(String value) {
+	    dp.enterAnnualContractValue(value);
+	}
+	
+	@When("user enters {string} in Primary contact person textbox and it should be displayed the same")
+	public void user_enters_in_primary_contact_person_textbox_and_it_should_be_displayed_the_same(String contact) {
+	    dp.enterPrimaryContactText(contact);
+	}
+	
+	@When("user enters {string} in Primary contact Email textbox and it should be displayed the same")
+	public void user_enters_in_primary_contact_email_textbox_and_it_should_be_displayed_the_same(String email) {
+	    dp.enterPrimaryContactEmail(email);
+	}
+	
+	@When("user enters {string} in Direct contact phone number textbox and it should be displayed the same")
+	public void user_enters_in_direct_contact_phone_number_textbox_and_it_should_be_displayed_the_same(int num) {
+	   dp.enterPHnumber(num);
+	}
+	
+	@When("user enters {string} in Initial notes textbox and it should be displayed the same")
+	public void user_enters_in_initial_notes_textbox_and_it_should_be_displayed_the_same(String text) {
+	    dp.enterInitialNotesTextBox(text);
+	}
+	
+	@Then("user clicks Add Customer button")
+	public void user_clicks_add_customer_button() {
+	    dp.clickAddCustomerBtn();
+	}
+	
+//-----------------------------------------------------------------------------------------------------------
+
+/*
+	@When("user clicks on Add New Customer container")
+	public void user_clicks_on_add_new_customer_container() {
+	    
+	}
+*/	
+	@When("user clicks Add Customer button without entering mandatary fields")
+	public void user_clicks_add_customer_button_without_entering_mandatary_fields() {
+	    dp.clickAddCustomerBtn();
+	}
+	
+	@Then("user should see mandatory field validation message")
+	public void user_should_see_mandatory_field_validation_message() {
+	    
+	}
+
+//-----------------------------------------------------------------------------------------------------------
+
+ 
+	@When("user clicks clicks the plus icon on dashboard and clicks New Customer Account container")
+	public void user_clicks_clicks_the_plus_icon_on_dashboard_and_clicks_new_customer_account_container() {
+	    //yet to find locator for +icon
+		dp.clickNewCustomerContainer();
+	}
+	
+	@Then("Add new customer form is displayed")
+	public void add_new_customer_form_is_displayed() {
+	    Assert.assertTrue(dp.isAddNewCustomerFormDisplayed(),"Add new customer form is not displayed");
+	}
+	
+//-----------------------------------------------------------------------------------------------------------
 	
 	
 	

@@ -71,6 +71,7 @@ public class Dashboard_page {
 	private By probabilityBox       = By.xpath("//input[@name='probability']");
 	private By selectDate           = By.xpath("//input[@placeholder='Select Date']");  //Date picker
 	private By notesBox             = By.xpath("//input[@name='notes']");
+	private By validationErrorMsg   = By.xpath("//p[@class='text-red-400 text-sm mt-1']");
 	private By addDealBtn           = By.xpath("//button[text()='Add Deal']");
 	private By dealCancelBtn        = By.xpath("//button[text()='Cancel']");
 //  x (close icon) svg element -- locators ????
@@ -86,8 +87,8 @@ public class Dashboard_page {
 	private By lineItemBreakdown    = By.xpath("//h3[normalize-space()='Line Item Pricing Breakdown']");
 	private By addItem              = By.xpath("//button[text()='Add Item']");
 	private By newLineItem          = By.xpath("//select[@name='lineItems.0.productId']");
-	private By lineItemInputbox_1   = By.xpath("//input[@placeholder='Qty']");
-	private By lineItemInputbox_2   = By.xpath("//input[@placeholder='Unit price']");
+	private By quantityBox          = By.xpath("//input[@placeholder='Qty']");
+	private By priceBox             = By.xpath("//input[@placeholder='Unit price']");
 	private By subTotalBox          = By.xpath("//span[@class='w-24 text-right text-sm font-bold text-blue-800']");
 	private By deleteIcon           = By.xpath(""); //need to findxpath 	
 	private By generateQuotationBtn = By.xpath("//button[text()='Genearate Quotation']");
@@ -100,6 +101,8 @@ public class Dashboard_page {
 	
 	
    //Add new customer 
+	private By newCustomerDivision  = By.xpath("//h3[normalize-space()='New Customer Account']/ancestor::div[contains(@class,'group')]");
+	private By addNewCustomerForm   = By.xpath("//h2[text()='Add New Customer']");
 	private By accountName          = By.xpath("//input[@placeholder='Enter Account Name']");
 	private By industrySubtitle     = By.xpath("//input[@placeholder='e.g Cloud security & Devops']");
 	private By accountTier          = By.xpath("//select[@name='accountTier']");
@@ -390,6 +393,12 @@ public class Dashboard_page {
 	public void clickCustomerEntityDropdown() {
 		utils.click(customerEntityDD);
 	}
+	
+	public void selectCustomerEntityOptions(String option) {
+		Select sel = new Select(driver.findElement(customerEntityDD));
+		sel.selectByVisibleText(option);
+	}
+	
 	public boolean isCustomerEntityDD_displayed() {
 		Select sel = new Select(driver.findElement(customerEntityDD));
 		
@@ -416,6 +425,76 @@ public class Dashboard_page {
 		}
 		return !options.isEmpty();
 	}
+	
+	public void enterTextInDealname(String text) {
+		utils.clear(dealNameBox);
+		utils.sendKeys(dealNameBox, text);
+	}
+	
+	public String getDealnameText() {
+		return utils.getAttribute(dealNameBox, "value");
+	}
+	
+	public void enterTextInDealvalue(String text) {
+		utils.clear(dealValueBox);
+		utils.sendKeys(dealValueBox, text);
+	}
+	
+	public String getDealvalueText() {
+		return utils.getAttribute(dealValueBox, "value");
+	}
+	
+	public void enterTextInProbabilityTextbox(String text) {
+		utils.clear(probabilityBox);
+		utils.sendKeys(probabilityBox, text);
+	}
+	
+	public String getProbabilityText() {
+		return utils.getAttribute(probabilityBox, "value");
+	}
+	
+	public void enterTextInNotesbox(String text) {
+		utils.clear(notesBox);
+		utils.sendKeys(notesBox, text);
+	}
+	
+	public String getNotesText() {
+		return utils.getAttribute(notesBox, "value");
+	}
+	
+	public void clickCloseDate() {
+		utils.click(selectDate);
+	}
+	
+	public void clickAddNewDealBtn() {
+		utils.click(addDealBtn);
+	}
+	
+	public boolean isErrorMsgDisplayed() {
+		return utils.isDisplayed(validationErrorMsg);
+	}
+	
+	public void clickCancelBtn_DealContainer() {
+		utils.click(dealCancelBtn);
+	}
+	
+	public boolean isAddNewDealFormDisplayed() {
+		return utils.isDisplayed(addNewDealFormpage);
+	}
+	
+	public void clickCloseBtn() {
+		//pending -- locator of close svg element
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 //--------------===========---------------------====================----------------  
 	
 	//QUOTATION Container
@@ -510,24 +589,173 @@ public class Dashboard_page {
 		return utils.getAttribute(newLineItem, "value");
 	}
 	
-	public void enterLineItemValue_1(int num1) {
-		utils.clear(lineItemInputbox_1);
-		utils.sendkeys(lineItemInputbox_1, num1);
+	
+	public void enterPriceBoxValue(int num1) {
+		utils.clear(quantityBox);
+		utils.sendkeys(quantityBox, num1);
 	}
 	
-	 public void enterLineItemValue_2(int num2) {
-		 utils.clear(lineItemInputbox_2);
-		 utils.sendkeys(lineItemInputbox_2, num2);
+	public String getPriceBoxValue() {
+		return utils.getAttribute(priceBox, "value");
+	}
+	
+	 public void enterQtyBoxValue(int num2) {
+		 utils.clear(priceBox);
+		 utils.sendkeys(priceBox, num2);
+    }
+	 
+	 public String getQtyBoxValue() {
+			return utils.getAttribute(quantityBox, "value");
+	}
+	 
+	 
+	 public String getSubTotalBoxValue() {
+		 return utils.getAttribute(subTotalBox, "value");
 	 }
 	 
-	 public void checkSubTotalBox() {
-		 int input_1 = utils.get
-		 
-		String input_1 = utils.getText(lineItemInputbox_1);
-		String input_2 = utils.getText(lineItemInputbox_2);
-		String total   = 
+	 public void clickGenerateQuotationBtn() {
+		 utils.click(generateQuotationBtn);
+	 }
+	 
+	 public void clickQuotationCancelBtn() {
+		 utils.click(newQuotationCancelBtn);
+	 }
+//-------------------------------------------------------------------
+	 
+	 public void clickAddNewCustomerContainer() {
+		 utils.click(newCustomerDivision);
+	 }
+	 
+	 public void selectAccTierDropdown(String option) {
+		 Select sel = new Select(driver.findElement(accountTier));
+		 sel.selectByContainsVisibleText(option);
+	 }
+	 
+	 public String getSelectedAccTierDropdown() {
+		 Select sel = new Select(driver.findElement(accountTier));
+		 return sel.getFirstSelectedOption().getText();
+	 }
+	 
+	 public boolean isSelectedAccTierDD_displayed() {
+		 Select sel = new Select(driver.findElement(accountTier));
+		
+		 List<WebElement> options = sel.getOptions();
+		 for(WebElement accountTierDD_options : options) {
+			 if(accountTierDD_options.getText().trim().isEmpty()) {
+				 return false;
+			 }
+		 }
+		 return !options.isEmpty();
+     }
+	 
+	 public void clickCancelBtn_addNewCustomer() {
+		 utils.click(newCustomerCancelBtn);
 	 }
 	
+	 
+	 
+	 public boolean isCustomerFormPageDisplayed() {
+		 return utils.isDisplayed(addNewCustomerForm);
+	 }
+	 
+	 public boolean isAccOrganizationNameDisplayed() {
+		 return utils.isDisplayed(accountName);
+	 }
+	 
+	 public boolean isIndustrySubtitleDisplayed() {
+		 return utils.isDisplayed(industrySubtitle);
+	 }
+	 
+	 public boolean isAnnualContractTextboxDisplayed() {
+		 return utils.isDisplayed(annualContractValue);
+	 }
+	 
+	 public boolean isPrimaryContactTextboxDisplayed() {
+		 return utils.isDisplayed(primaryContactPerson);
+	 }
+	 
+	 public boolean isPrimaryContactEmailTextboxDisplayed() {
+		 return utils.isDisplayed(primaryContactEmail);
+	 }
+	 
+	 public boolean isPhoneNumTextboxDisplayed() {
+		 return utils.isDisplayed(directContactPhone);
+	 }
+	 
+	 public boolean isInitialNotesTextboxDisplayed() {
+		 return utils.isDisplayed(initialNotesAcc);
+	 }
+	 
+	 public boolean isAddCustomerBtnDisplayed() {
+		 return utils.isDisplayed(addCustomerBtn);
+	 }
+	 
+	 public boolean isNewCustomerCancelBtnDisplayed() {
+		 return utils.isDisplayed(newCustomerCancelBtn);
+	 }
+	 
+
+	 public void selectAccHealthDropdown(String option) {
+	   Select sel = new Select(driver.findElement(acc_HealthProjection));
+	   sel.selectByContainsVisibleText(option);
+	 }
+
+	 
+	 public String getSelectedHealthDD_Option() {
+		 return utils.getAttribute(acc_HealthProjection, "value"); 
+	 }
+	 
+	
+	 public void enterAccOrganizationName(String name) {
+		 utils.clear(accountName);
+		 utils.sendKeys(accountName, name);
+	 }
+	 
+	 public void enterIndustryText(String text) {
+		 utils.clear(industrySubtitle);
+		 utils.sendKeys(industrySubtitle, text);
+	 }
+	 
+	 public void enterAnnualContractValue(String value) {
+		 utils.clear(annualContractValue);
+		 utils.sendKeys(annualContractValue, value);
+	 }
+	 public void enterPrimaryContactText(String contact) {
+		 utils.clear(primaryContactPerson);
+		 utils.sendKeys(primaryContactPerson, contact);
+	 }
+	 
+	 public void enterPrimaryContactEmail(String email) {
+		 utils.clear(primaryContactEmail);
+		 utils.sendKeys(primaryContactEmail, email);
+	 }
+	 
+	 public void enterPHnumber(int num) {
+		 utils.clear(directContactPhone);
+		 utils.sendkeys(directContactPhone, num);
+	 }
+	 
+	 public void enterInitialNotesTextBox(String text) {
+		 utils.clear(initialNotesAcc);
+		 utils.sendKeys(initialNotesAcc, text);
+	 }
+	 
+	 public void clickAddCustomerBtn() {
+		 utils.click(addCustomerBtn);
+	 }
+	 
+	 
+	 
+	 
+	 public void clickNewCustomerContainer() {
+		 utils.click(newCustomerDivision);
+	 }
+	 
+	 public boolean isAddNewCustomerFormDisplayed() {
+		 return utils.isDisplayed(addNewCustomerForm);
+	 }
+	
+//-----------=====================----------=========---------=========---------=====-=-=-=-=-====--------==-----
 	
 	
 	
@@ -536,13 +764,7 @@ public class Dashboard_page {
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
+
 	
 	
 	

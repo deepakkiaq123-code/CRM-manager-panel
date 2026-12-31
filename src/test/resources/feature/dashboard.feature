@@ -1,6 +1,5 @@
 Feature: CRM Manager Dashboard page validation
 
-
 Background:
 Given user is logged into the CRM application 
 When user navigates to the dashboard page
@@ -180,9 +179,18 @@ Scenario: verify close button
 When user clicks on close button 
 Then Add New Deal form should be closed 
 
-
+@dashboard
 Scenario: verify Add New button with mandatory fields entered  
 When user enters all mandatory fields 
+
+|Customer Entity      | Ravi                   |
+|Deal Name            | Retail crm solutions   |
+|Deal Value           | 50000                  |
+|Stage                | Select                 |
+|Probability          | 5                      |
+|Expected close date  | 31-01-2027             |
+|Notes                | Initial process starts |   
+
 And user clicks Add Deal button
 Then Deal should be created successfully 
 
@@ -190,12 +198,11 @@ Then Deal should be created successfully
 #---------------========================------------------------========================---------------=============----------
 
 
-@dashboard
 Scenario: verify Create New Quotation Form is displayed 
 When user clicks the plus icon on dashboard and clicks New Quotation container 
 Then create new quotation form should be displayed 
 
-@dashboard
+
 Scenario: verify quotation form fields
 When user clicks on create new quotation container
 Then customer name entity dropdown should be displayed 
@@ -206,31 +213,31 @@ And add item button should be displayed
 And generate quotation button should be displayed 
 Then Cancel button in quotation form should be displayed 
 
-@dashboard
+
 Scenario: verify quotation owner / created by textbox 
 When user clicks on create new quotation container    
 And user enters "Jack" in textbox 
 Then "Jack" should be displayed on textbox   
 
-@dashboard
+
 Scenario: verify customer dropdown functionality 
 When user clicks on create new quotation container
 And user selects a customer name from dropdown    
 Then selected customer name should be displayed 
 
-@dashboard
+
 Scenario: verify initial status tier dropdown functionality 
 When user clicks on create new quotation container
 And user selects initial status tier dropdown 
 Then selected status tier should be displayed 
 
-@dashboard
+
 Scenario: verify add item button functionality 
 When user clicks on create new quotation container
 And user clicks on add item button in create new quotation form   
 Then new line item should be displayed 
 
-@dashboard
+
 Scenario: verify delete item functionality 
 When user clicks on create new quotation container
 And user clicks on add item button 
@@ -238,33 +245,35 @@ Then item should be added
 And user clicks on delete item button 
 Then item should be removed   
 
-@dashboard
+
 Scenario: verify mandatory field validation
 When user clicks on create new quotation container
 And user clicks on generate quotation button
 Then mandatory field validation messages should be displayed 
 
-@dashboard
+
 Scenario: verify quotation total calculation 
 When user clicks on create new quotation container   
 And user enters line item details 
 Then subtotal should be calculated correctly 
 And executive discount should be calculated correctly   
 
-@dashboard
+
 Scenario: verify Cancel button functionality 
 When user clicks on create new quotation container
 And user user clicks on cancel button 
-Then create new quotation container should be closed 
+Then create new quotation container must be closed 
 
-@dashboard
+
 Scenario: verify close icon functionality 
 When user clicks on create new quotation container
 And user clicks on close icon 
-Then create new quotation container should be closed 
+Then create new quotation container must be closed 
 
 
 #---------------========================------------------------========================---------------=============----------
+
+
 
 
 Scenario: verify add new customer form is displayed 
@@ -282,9 +291,9 @@ And Primary contact Email textbox should be displayed
 And Direct contact phone number textbox should be displayed     
 And Initial notes textbox should be displayed    
 And Add Customer button should be displayed    
-Then Cancel-button should be displayed 
+Then Cancel-button be displayed 
  
- 
+
 Scenario: verify Account Tier dropdown functionality 
 When user clicks on Add New Customer container 
 And user selects account tier dropdown    
@@ -296,7 +305,7 @@ When user clicks on Add New Customer container
 And user selects account health projection dropdown
 Then selected selected health projection option should be displayed    
  
- 
+
 Scenario: verify input functionality of textboxes 
 When user clicks on Add New Customer container 
 And user enters "9866555" in Account Organization name textbox and it should be displayed the same
@@ -322,6 +331,8 @@ Then Add New Customer Container should be closed
 
 
 #---------------========================------------------------========================---------------=============----------
+
+
 
 
 Scenario: verify Log Support Form is displayed 
